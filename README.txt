@@ -2,7 +2,7 @@
 ============================================
 
 هذه النسخة مستقلة ومخصصة للعب عبر الإنترنت فقط على:
-https://dhamet2.ouglsoft.com
+https://dhamet2.tiriscode.com
 
 الموجود:
 - دخول مجهول تلقائي عبر Firebase Authentication.

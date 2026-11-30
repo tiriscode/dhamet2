@@ -7,7 +7,7 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 for (const required of ["pages/loby.html", "pages/game.html", "js/online.js", "js/online.passive.js", "database.rules.json"]) assert.ok(exists(required), `Missing ${required}`);
 for (const removed of ["index.html", "pages/mode.html", "pages/dashboard.html", "js/dashboard.js", "js/leaderboard.js", "js/ai.worker.js"]) assert.equal(exists(removed), false, `Unexpected ${removed}`);
 const lobby = read("pages/loby.html");
-assert.match(lobby, /https:\/\/ouglsoft\.com\/dhamet\/pages\/mode\.html/);
+assert.match(lobby, /https:\/\/tiriscode\.com\/dhamet\/pages\/mode\.html/);
 const ui = read("js/ui.js");
 const messageRuntime = read("js/message-parity-runtime.js");
 assert.match(messageRuntime, /z-postmatch-confirm-only/);

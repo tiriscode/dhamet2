@@ -80,18 +80,14 @@
 
   function publicUrl(kind) {
     const lang = publicLanguage();
-    let legalBase = "https://ouglsoft.com/legal/dhamet";
-    if (lang === "ar") legalBase += "/ar";
-    else if (lang === "fr") legalBase += "/fr";
-    if (kind === "rules") return legalBase + "/rules.html";
-    if (kind === "privacy") return legalBase + "/privacy-policy.html";
-    if (kind === "terms") return legalBase + "/terms-of-use.html";
+    const legalBase = "https://tiriscode.com/" + lang + "/legal/dhamet";
+    if (kind === "rules") return legalBase + "/rules/";
+    if (kind === "privacy") return legalBase + "/privacy-policy/";
+    if (kind === "terms") return legalBase + "/terms-of-use/";
     if (kind === "contact") {
-      if (lang === "ar") return "https://ouglsoft.com/ar/pages/contact.html";
-      if (lang === "fr") return "https://ouglsoft.com/fr/pages/contact.html";
-      return "https://ouglsoft.com/pages/contact.html";
+      return "https://tiriscode.com/" + lang + "/contact/";
     }
-    return "https://ouglsoft.com";
+    return "https://tiriscode.com";
   }
 
   function getPublicLinks() {
@@ -108,7 +104,7 @@
     try {
       if (window.I18N && typeof window.I18N.text === "function") return window.I18N.text("pages.footer.text", { year });
     } catch (_) {}
-    return "© " + year + " العُقل للبرمجيات / El Ougl Software SARL — جميع الحقوق محفوظة";
+    return "© " + year + " TirisCode — جميع الحقوق محفوظة";
   }
 
   function randomNick(uid) {

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const MAIN_MODE_URL = "https://ouglsoft.com/dhamet/pages/mode.html";
+  const MAIN_MODE_URL = "https://tiriscode.com/dhamet/pages/mode.html";
 
   function readStoredTheme() {
     let theme = null;
@@ -85,8 +85,8 @@
   function syncPublicLinks() {
     const map = {};
     publicLinks().forEach((item) => { map[item.legalKind] = item.href; });
-    document.querySelectorAll("[data-ouglsoft-link]").forEach((node) => {
-      const kind = node.getAttribute("data-ouglsoft-link");
+    document.querySelectorAll("[data-tiriscode-link]").forEach((node) => {
+      const kind = node.getAttribute("data-tiriscode-link");
       if (map[kind]) node.href = map[kind];
     });
   }
@@ -127,14 +127,14 @@
     nav.setAttribute("data-i18n-aria-label", "aria.primaryNav");
     const home = document.createElement("a");
     home.className = "z-nav-home";
-    home.href = "https://ouglsoft.com";
+    home.href = "https://tiriscode.com";
     home.setAttribute("data-i18n", "buttons.home");
     home.textContent = "الرئيسية";
     nav.appendChild(home);
     publicLinks().forEach((item) => {
       const link = document.createElement("a");
       link.href = item.href;
-      link.setAttribute("data-ouglsoft-link", item.legalKind || "");
+      link.setAttribute("data-tiriscode-link", item.legalKind || "");
       link.setAttribute("data-i18n", item.key);
       link.textContent = item.key;
       nav.appendChild(link);
@@ -159,7 +159,7 @@
     const account = document.createElement("div");
     account.className = "z-topbar-account";
     account.id = "zAccountArea";
-    account.innerHTML = '<div class="z-acc-desktop"><a class="btn small secondary z-acc-btn" href="https://ouglsoft.com/dhamet/index.html" data-i18n="topbar.login">تسجيل الدخول</a></div>';
+    account.innerHTML = '<div class="z-acc-desktop"><a class="btn small secondary z-acc-btn" href="https://tiriscode.com/dhamet/index.html" data-i18n="topbar.login">تسجيل الدخول</a></div>';
     right.append(langMount, account);
 
     inner.append(navWrap, titleWrap, right);

@@ -42,18 +42,18 @@ function execute(url, { session = {}, local = {}, referrer = "" } = {}) {
 }
 
 test("direct backup lobby access returns to the canonical app", () => {
-  const result = execute("https://dhamet2.ouglsoft.com/pages/loby.html");
-  assert.equal(result.redirected, "https://ouglsoft.com/dhamet");
+  const result = execute("https://dhamet2.tiriscode.com/pages/loby.html");
+  assert.equal(result.redirected, "https://tiriscode.com/dhamet");
 });
 
 test("existing emergency flag alone is not an admission", () => {
-  const result = execute("https://dhamet2.ouglsoft.com/pages/loby.html?emergency=1");
-  assert.equal(result.redirected, "https://ouglsoft.com/dhamet");
+  const result = execute("https://dhamet2.tiriscode.com/pages/loby.html?emergency=1");
+  assert.equal(result.redirected, "https://tiriscode.com/dhamet");
 });
 
 test("entry produced by the original route is admitted and scrubbed", () => {
   const token = "v1." + "a".repeat(36);
-  const result = execute(`https://dhamet2.ouglsoft.com/pages/loby.html?emergency=transient&entry=${token}`);
+  const result = execute(`https://dhamet2.tiriscode.com/pages/loby.html?emergency=transient&entry=${token}`);
   assert.equal(result.redirected, "");
   assert.equal(result.replacedHistory, "/pages/loby.html?emergency=transient");
   const admission = JSON.parse(result.sessionStore.getItem("dhamet2.backupAdmission.v1"));
@@ -61,17 +61,32 @@ test("entry produced by the original route is admitted and scrubbed", () => {
   assert.equal(admission.expiresAt, NOW + 12 * 60 * 60 * 1000);
 });
 
-test("the previous original release remains compatible through its official referrer", () => {
-  const result = execute("https://dhamet2.ouglsoft.com/pages/loby.html?emergency=1", {
+test("the new official origin remains compatible through its official referrer", () => {
+  const result = execute("https://dhamet2.tiriscode.com/pages/loby.html?emergency=1", {
+    referrer: "https://tiriscode.com/dhamet/pages/mode.html",
+  });
+  assert.equal(result.redirected, "");
+  assert.equal(JSON.parse(result.sessionStore.getItem("dhamet2.backupAdmission.v1")).version, 1);
+});
+
+test("the previous official origin remains compatible during migration", () => {
+  const result = execute("https://dhamet2.tiriscode.com/pages/loby.html?emergency=1", {
     referrer: "https://ouglsoft.com/dhamet/pages/mode.html",
   });
   assert.equal(result.redirected, "");
   assert.equal(JSON.parse(result.sessionStore.getItem("dhamet2.backupAdmission.v1")).version, 1);
 });
 
+test("a lookalike origin cannot admit a direct emergency-flag entry", () => {
+  const result = execute("https://dhamet2.tiriscode.com/pages/loby.html?emergency=1", {
+    referrer: "https://tiriscode.com.evil.example/dhamet/pages/mode.html",
+  });
+  assert.equal(result.redirected, "https://tiriscode.com/dhamet");
+});
+
 test("an admitted browser session can move from lobby to game", () => {
   const admission = JSON.stringify({ version: 1, expiresAt: NOW + 60_000 });
-  const result = execute("https://dhamet2.ouglsoft.com/pages/game.html?pvp=1&gid=g1", {
+  const result = execute("https://dhamet2.tiriscode.com/pages/game.html?pvp=1&gid=g1", {
     session: { "dhamet2.backupAdmission.v1": admission },
   });
   assert.equal(result.redirected, "");
@@ -79,14 +94,14 @@ test("an admitted browser session can move from lobby to game", () => {
 
 test("expired admission is rejected when no match is active", () => {
   const admission = JSON.stringify({ version: 1, expiresAt: NOW - 1 });
-  const result = execute("https://dhamet2.ouglsoft.com/pages/loby.html", {
+  const result = execute("https://dhamet2.tiriscode.com/pages/loby.html", {
     session: { "dhamet2.backupAdmission.v1": admission },
   });
-  assert.equal(result.redirected, "https://ouglsoft.com/dhamet");
+  assert.equal(result.redirected, "https://tiriscode.com/dhamet");
 });
 
 test("an active local match remains recoverable after admission expiry", () => {
-  const result = execute("https://dhamet2.ouglsoft.com/pages/game.html?pvp=1&gid=g1", {
+  const result = execute("https://dhamet2.tiriscode.com/pages/game.html?pvp=1&gid=g1", {
     local: {
       "zamat.activeGameId.uid-1": "g1",
       "zamat.activeGameTs.uid-1": String(NOW - 60_000),
@@ -97,12 +112,12 @@ test("an active local match remains recoverable after admission expiry", () => {
 
 test("a fabricated token without a supported route mode is rejected", () => {
   const token = "v1." + "b".repeat(36);
-  const result = execute(`https://dhamet2.ouglsoft.com/pages/loby.html?entry=${token}`);
-  assert.equal(result.redirected, "https://ouglsoft.com/dhamet");
+  const result = execute(`https://dhamet2.tiriscode.com/pages/loby.html?entry=${token}`);
+  assert.equal(result.redirected, "https://tiriscode.com/dhamet");
 });
 
 test("backup root and index redirect to the canonical app", () => {
   const redirects = fs.readFileSync(new URL("../_redirects", import.meta.url), "utf8");
-  assert.match(redirects, /^\/ https:\/\/ouglsoft\.com\/dhamet 302$/m);
-  assert.match(redirects, /^\/index\.html https:\/\/ouglsoft\.com\/dhamet 302$/m);
+  assert.match(redirects, /^\/ https:\/\/tiriscode\.com\/dhamet 302$/m);
+  assert.match(redirects, /^\/index\.html https:\/\/tiriscode\.com\/dhamet 302$/m);
 });

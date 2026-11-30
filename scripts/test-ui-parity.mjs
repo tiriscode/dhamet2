@@ -46,7 +46,7 @@ const mobile = read("js/mobile.js");
 assert.match(mobile, /z-mobile-portrait/);
 assert.match(mobile, /z-mobile-landscape/);
 assert.match(mobile, /screen\.orientation/);
-assert.match(mobile, /https:\/\/ouglsoft\.com\/dhamet\/pages\/mode\.html/);
+assert.match(mobile, /https:\/\/tiriscode\.com\/dhamet\/pages\/mode\.html/);
 
 const visualShell = read("js/visual-shell.js");
 assert.match(visualShell, /z-topbar/);

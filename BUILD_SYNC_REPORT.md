@@ -2,7 +2,7 @@
 
 Release: `20260725-messageparity1`
 
-This release keeps the primary-interface parity from `uiparity1` and synchronizes the backup game's rules and control behavior with the primary OuglSoft Dhamet application.
+This release keeps the primary-interface parity from `uiparity1` and synchronizes the backup game's rules and control behavior with the primary TirisCode Dhamet application.
 
 Validation:
 

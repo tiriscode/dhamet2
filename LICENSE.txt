@@ -1,11 +1,11 @@
 PROPRIETARY LICENSE (ONLINE ACCESS ONLY)
 ======================================
 
-Copyright (c) 2026 El Ougl Software SARL
+Copyright (c) 2026 TirisCode
 All rights reserved.
 
 This project, including all source code, assets, content, models, and documentation (collectively, the “Software”),
-is proprietary and owned by El Ougl Software SARL (the “Licensor”). 
+is proprietary and owned by TirisCode (the “Licensor”). 
 
 1) NOT AN OPEN SOURCE LICENSE
 -----------------------------
@@ -62,4 +62,4 @@ OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF
 9) CONTACT
 ----------
 For permissions, support, or inquiries, contact the Licensor via the website’s “Contact Us / تواصل معنا” page
-published with the website, through https://ouglsoft.com, or by email at contact@ouglsoft.com or info@ouglsoft.com.
+published with the website, through https://tiriscode.com, or by email at contact@tiriscode.com or support@tiriscode.com.

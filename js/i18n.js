@@ -15,7 +15,7 @@
         "contact": "تواصل"
       },
       "footer": {
-        "text": "© ${year} العُقل للبرمجيات / El Ougl Software SARL — جميع الحقوق محفوظة"
+        "text": "© ${year} TirisCode — جميع الحقوق محفوظة"
       }
     },
     "soufla": {
@@ -381,7 +381,7 @@
         "contact": "Contact"
       },
       "footer": {
-        "text": "© ${year} El Ougl Software SARL — All rights reserved."
+        "text": "© ${year} TirisCode — All rights reserved."
       }
     },
     "soufla": {
@@ -747,7 +747,7 @@
         "contact": "Contact"
       },
       "footer": {
-        "text": "© ${year} El Ougl Software SARL — Tous droits réservés."
+        "text": "© ${year} TirisCode — Tous droits réservés."
       }
     },
     "soufla": {

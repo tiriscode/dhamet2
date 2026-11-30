@@ -1,7 +1,9 @@
 (function () {
   "use strict";
 
-  const OFFICIAL_APP_URL = "https://ouglsoft.com/dhamet";
+  const OFFICIAL_APP_URL = "https://tiriscode.com/dhamet";
+  // Keep the previous official origin during the domain cutover.
+  const OFFICIAL_ORIGINS = new Set(["https://tiriscode.com", "https://ouglsoft.com"]);
   const ADMISSION_KEY = "dhamet2.backupAdmission.v1";
   const ADMISSION_TTL_MS = 12 * 60 * 60 * 1000;
   const ACTIVE_GAME_ID_KEY = "zamat.activeGameId";
@@ -36,7 +38,7 @@
   function hasOfficialReferrer(url) {
     const mode = String(url.searchParams.get("emergency") || "").trim().toLowerCase();
     if (!EMERGENCY_MODES.has(mode)) return false;
-    try { return new URL(document.referrer).origin === "https://ouglsoft.com"; } catch (_) { return false; }
+    try { return OFFICIAL_ORIGINS.has(new URL(document.referrer).origin); } catch (_) { return false; }
   }
 
   function activePair(storage, idKey, tsKey, at, timestampOptional) {

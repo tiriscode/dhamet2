@@ -2316,7 +2316,7 @@
     
           try {
             const inPages = (location.pathname || "").includes("/pages/");
-            location.replace("https://ouglsoft.com/dhamet/pages/mode.html");
+            location.replace("https://tiriscode.com/dhamet/pages/mode.html");
           } catch (e) {}
         },
 

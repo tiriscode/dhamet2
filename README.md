@@ -47,7 +47,9 @@ npm run deploy:firebase-rules
 npm run deploy:pages
 ```
 
-Set `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_PAGES_PROJECT_NAME` in the deployment environment. Provide an authorized Firebase service account to the rule-deployment workflow.
+Set `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_PAGES_PROJECT_NAME` in the deployment environment of this independent repository. Keep the actual existing backup Pages project name in that variable; do not point it to the main `tiriscode` project. Provide the existing authorized Firebase service account to the rule-deployment workflow. See `DEPLOYMENT_DHAMET2.md`.
+
+The backup public domain is `https://dhamet2.tiriscode.com`. Direct entry without the existing admission criteria redirects to `https://tiriscode.com/dhamet`. The original admission modes, session recovery and emergency routing logic are preserved. Firebase project `dhamet2` and its anonymous authentication and database remain unchanged.
 
 ## Project Structure
 

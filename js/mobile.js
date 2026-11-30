@@ -123,7 +123,7 @@
     return false;
   }
   function backTarget() {
-    return pageType() === 'lobby' ? 'https://ouglsoft.com/dhamet/pages/mode.html' : '';
+    return pageType() === 'lobby' ? 'https://tiriscode.com/dhamet/pages/mode.html' : '';
   }
 
   function setLanguage(lang) {
@@ -476,7 +476,7 @@ function ensureOrientButton() {
         return;
       }
     } catch (_) {}
-    location.href = 'https://ouglsoft.com/dhamet/pages/mode.html';
+    location.href = 'https://tiriscode.com/dhamet/pages/mode.html';
   }
 
   function markGameLayoutMutation(fn) {
