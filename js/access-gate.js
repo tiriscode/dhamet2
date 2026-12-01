@@ -2,8 +2,7 @@
   "use strict";
 
   const OFFICIAL_APP_URL = "https://tiriscode.com/dhamet";
-  // Keep the previous official origin during the domain cutover.
-  const OFFICIAL_ORIGINS = new Set(["https://tiriscode.com", "https://ouglsoft.com"]);
+  const OFFICIAL_ORIGINS = new Set(["https://tiriscode.com"]);
   const ADMISSION_KEY = "dhamet2.backupAdmission.v1";
   const ADMISSION_TTL_MS = 12 * 60 * 60 * 1000;
   const ACTIVE_GAME_ID_KEY = "zamat.activeGameId";

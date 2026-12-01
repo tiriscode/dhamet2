@@ -69,12 +69,12 @@ test("the new official origin remains compatible through its official referrer",
   assert.equal(JSON.parse(result.sessionStore.getItem("dhamet2.backupAdmission.v1")).version, 1);
 });
 
-test("the previous official origin remains compatible during migration", () => {
+test("the retired official origin can no longer admit a direct emergency-flag entry", () => {
   const result = execute("https://dhamet2.tiriscode.com/pages/loby.html?emergency=1", {
     referrer: "https://ouglsoft.com/dhamet/pages/mode.html",
   });
-  assert.equal(result.redirected, "");
-  assert.equal(JSON.parse(result.sessionStore.getItem("dhamet2.backupAdmission.v1")).version, 1);
+  assert.equal(result.redirected, "https://tiriscode.com/dhamet");
+  assert.equal(result.sessionStore.getItem("dhamet2.backupAdmission.v1"), null);
 });
 
 test("a lookalike origin cannot admit a direct emergency-flag entry", () => {
